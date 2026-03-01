@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock USCIS Online Filing Portal (Demo)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f1f1f1;
+            color: #212121;
+            line-height: 1.6;
+        }
+
+        .demo-banner {
+            background-color: #d63e04;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        header {
+            background-color: #112e51;
+            color: #ffffff;
+            padding: 0;
+        }
+
+        .header-top {
+            background-color: #0b1a30;
+            padding: 8px 32px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-top span {
+            color: #aeb0b5;
+        }
+
+        .header-main {
+            display: flex;
+            align-items: center;
+            padding: 20px 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-main .seal {
+            width: 60px;
+            height: 60px;
+            background-color: #205493;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin-right: 20px;
+            border: 3px solid #ffffff;
+            flex-shrink: 0;
+        }
+
+        .header-main h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header-main p {
+            font-size: 14px;
+            color: #aeb0b5;
+        }
+
+        .nav-bar {
+            background-color: #205493;
+            padding: 0 32px;
+        }
+
+        .nav-bar ul {
+            list-style: none;
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-bar li a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-bar li a:hover {
+            background-color: #112e51;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        .page-title {
+            margin-bottom: 8px;
+            font-size: 32px;
+            font-weight: 700;
+            color: #112e51;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #5b616b;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #dce4ef;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #d6d7d9;
+            border-top: 4px solid #205493;
+            padding: 0;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.2s ease, border-top-color 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            border-top-color: #112e51;
+        }
+
+        .card-body {
+            padding: 24px;
+            flex: 1;
+        }
+
+        .card-form-number {
+            display: inline-block;
+            background-color: #e1f3f8;
+            color: #205493;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 3px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #205493;
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #5b616b;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .card-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #d6d7d9;
+            background-color: #fafafa;
+        }
+
+        .card-link {
+            color: #205493;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        .card-link::after {
+            content: " \2192";
+        }
+
+        footer {
+            background-color: #112e51;
+            color: #aeb0b5;
+            text-align: center;
+            padding: 24px 32px;
+            margin-top: 48px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-banner">
+        DEMO ENVIRONMENT &mdash; NOT REAL USCIS
+    </div>
+
+    <header>
+        <div class="header-top">
+            <span>An official-looking website of a simulated U.S. government agency</span>
+            <span>Demo Only</span>
+        </div>
+        <div class="header-main">
+            <div class="seal">US</div>
+            <div>
+                <h1>Mock USCIS Online Filing Portal (Demo)</h1>
+                <p>This is a simulated USCIS portal for demonstration purposes only</p>
+            </div>
+        </div>
+        <nav class="nav-bar">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">File Online</a></li>
+                <li><a href="#">Case Status</a></li>
+                <li><a href="#">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2 class="page-title">Available Online Forms</h2>
+        <p class="page-subtitle">Select a form below to begin the simulated filing process. All data entered is for demonstration purposes only and will not be submitted to any government agency.</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-body">
+                    <span class="card-form-number">I-129</span>
+                    <h3 class="card-title">Petition for Nonimmigrant Worker</h3>
+                    <p class="card-description">Used by employers to petition for a nonimmigrant worker to come to the United States temporarily as an H-1B specialty occupation worker.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="i-129.html" class="card-link">Start Form I-129 (H-1B)</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <span class="card-form-number">I-539</span>
+                    <h3 class="card-title">Application to Extend/Change Nonimmigrant Status</h3>
+                    <p class="card-description">Filed by dependents of H-1B visa holders to apply for H-4 status, allowing them to remain in the United States with their spouse or parent.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="i-539.html" class="card-link">Start Form I-539 (H-4)</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <span class="card-form-number">I-130</span>
+                    <h3 class="card-title">Petition for Alien Relative</h3>
+                    <p class="card-description">Filed by a U.S. citizen or lawful permanent resident to establish a qualifying family relationship with an intending immigrant.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="i-130.html" class="card-link">Start Form I-130</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <span class="card-form-number">I-485</span>
+                    <h3 class="card-title">Application to Register Permanent Residence</h3>
+                    <p class="card-description">Used to apply for lawful permanent resident status (a Green Card) while present in the United States through adjustment of status.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="i-485.html" class="card-link">Start Form I-485</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <span class="card-form-number">I-765</span>
+                    <h3 class="card-title">Application for Employment Authorization</h3>
+                    <p class="card-description">Filed to request an Employment Authorization Document (EAD), which provides temporary work authorization in the United States.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="i-765.html" class="card-link">Start Form I-765</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <span class="card-form-number">I-131</span>
+                    <h3 class="card-title">Application for Travel Document</h3>
+                    <p class="card-description">Used to apply for a travel document such as advance parole, allowing re-entry into the United States while an immigration application is pending.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="i-131.html" class="card-link">Start Form I-131</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>DEMO ENVIRONMENT</strong> &mdash; This is a simulated portal for the ImmiFile Agent hackathon demo. No real government services are provided. No data is submitted to USCIS.</p>
+    </footer>
+</body>
+</html>

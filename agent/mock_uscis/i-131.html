@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form I-131 | Application for Travel Document</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Source Sans Pro", Arial, Helvetica, sans-serif; background: #f1f1f1; color: #212121; line-height: 1.6; }
+  .demo-banner { background: #d63e04; color: #fff; text-align: center; padding: 10px; font-weight: 700; font-size: 15px; letter-spacing: 1px; position: sticky; top: 0; z-index: 1000; }
+  .header { background: #112e51; color: #fff; padding: 16px 32px; display: flex; align-items: center; gap: 16px; }
+  .header h1 { font-size: 20px; font-weight: 700; }
+  .header p { font-size: 13px; opacity: 0.85; }
+  .sub-header { background: #205493; color: #fff; padding: 10px 32px; font-size: 14px; }
+  .container { max-width: 800px; margin: 24px auto; padding: 0 16px; }
+  .progress-wrapper { margin-bottom: 24px; }
+  .progress-steps { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: #5b616b; }
+  .progress-steps span { flex: 1; text-align: center; padding: 4px 2px; }
+  .progress-steps span.active { color: #205493; font-weight: 700; }
+  .progress-steps span.completed { color: #2e8540; font-weight: 600; }
+  .progress-bar-track { height: 8px; background: #d6d7d9; border-radius: 4px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: #205493; border-radius: 4px; transition: width 0.3s ease; }
+  .form-card { background: #fff; border: 1px solid #d6d7d9; border-radius: 4px; padding: 32px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .form-card h2 { font-size: 22px; color: #112e51; margin-bottom: 4px; border-bottom: 3px solid #205493; padding-bottom: 8px; }
+  .form-card .step-desc { font-size: 14px; color: #5b616b; margin-bottom: 20px; margin-top: 4px; }
+  .form-row { display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .form-group { flex: 1; min-width: 220px; margin-bottom: 8px; }
+  .form-group.full { flex-basis: 100%; }
+  .form-group label { display: block; font-size: 14px; font-weight: 600; color: #323a45; margin-bottom: 4px; }
+  .form-group label .required { color: #d63e04; margin-left: 2px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; font-size: 15px; border: 1px solid #aeb0b5; border-radius: 3px; background: #fff; color: #212121; transition: border-color 0.2s; }
+  .form-group textarea { min-height: 100px; resize: vertical; font-family: inherit; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #205493; box-shadow: 0 0 0 2px rgba(32,84,147,0.25); }
+  .form-group input[type="file"] { padding: 8px; font-size: 13px; border-style: dashed; background: #f9fafb; }
+  .form-group .hint { font-size: 12px; color: #5b616b; margin-top: 2px; }
+  .section-label { font-size: 16px; font-weight: 700; color: #205493; margin: 20px 0 12px; border-bottom: 1px solid #d6d7d9; padding-bottom: 4px; }
+  .radio-group { display: flex; gap: 20px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+  .radio-group label { font-weight: 400; font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .radio-group .question { font-size: 14px; font-weight: 600; color: #323a45; min-width: 200px; }
+  .btn-row { display: flex; justify-content: space-between; margin-top: 8px; }
+  .btn { padding: 12px 32px; font-size: 15px; font-weight: 600; border: none; border-radius: 4px; cursor: pointer; transition: background 0.2s; }
+  .btn-primary { background: #205493; color: #fff; }
+  .btn-primary:hover { background: #112e51; }
+  .btn-secondary { background: #d6d7d9; color: #212121; }
+  .btn-secondary:hover { background: #aeb0b5; }
+  .btn-submit { background: #2e8540; color: #fff; }
+  .btn-submit:hover { background: #174e24; }
+  .btn-submit:disabled { background: #94bfa2; cursor: not-allowed; }
+  .step { display: none; }
+  .step.active { display: block; }
+  .review-section { margin-bottom: 20px; }
+  .review-section h3 { font-size: 16px; color: #205493; margin-bottom: 8px; border-bottom: 1px solid #d6d7d9; padding-bottom: 4px; }
+  .review-table { width: 100%; border-collapse: collapse; }
+  .review-table td { padding: 6px 12px; font-size: 14px; border-bottom: 1px solid #f1f1f1; }
+  .review-table td:first-child { font-weight: 600; width: 40%; color: #323a45; }
+  .confirmation { text-align: center; padding: 48px 32px; }
+  .confirmation .check-icon { font-size: 64px; color: #2e8540; margin-bottom: 16px; }
+  .confirmation .receipt { background: #e7f4e4; border: 2px solid #2e8540; border-radius: 6px; display: inline-block; padding: 12px 32px; font-size: 20px; font-weight: 700; color: #174e24; margin: 16px 0; }
+  .footer { text-align: center; padding: 20px; font-size: 13px; color: #5b616b; border-top: 1px solid #d6d7d9; margin-top: 32px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">&#9888; DEMO ENVIRONMENT &mdash; NOT REAL USCIS &mdash; FOR DEMONSTRATION PURPOSES ONLY &#9888;</div>
+
+<div class="header">
+  <div>
+    <h1>U.S. Citizenship and Immigration Services (DEMO)</h1>
+    <p>Form I-131 &mdash; Application for Travel Document (Advance Parole)</p>
+  </div>
+</div>
+<div class="sub-header">Online Filing Portal &mdash; Travel Document / Advance Parole</div>
+
+<div class="container">
+
+  <!-- Progress -->
+  <div class="progress-wrapper">
+    <div class="progress-steps">
+      <span id="pStep1" class="active">1. Applicant Info</span>
+      <span id="pStep2">2. Travel Details</span>
+      <span id="pStep3">3. Immigration Status</span>
+      <span id="pStep4">4. Documents</span>
+      <span id="pStep5">5. Review &amp; Submit</span>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressBar" style="width:20%"></div>
+    </div>
+  </div>
+
+  <!-- Step 1: Applicant Information -->
+  <div class="step active" id="step1">
+    <div class="form-card">
+      <h2>Step 1: Applicant Information</h2>
+      <p class="step-desc">Enter your personal details exactly as shown on your immigration documents.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name <span class="required">*</span></label>
+          <input type="text" id="firstName" name="first_name" required>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name <span class="required">*</span></label>
+          <input type="text" id="lastName" name="last_name" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dob">Date of Birth <span class="required">*</span></label>
+          <input type="date" id="dob" name="date_of_birth" required>
+        </div>
+        <div class="form-group">
+          <label for="countryBirth">Country of Birth <span class="required">*</span></label>
+          <input type="text" id="countryBirth" name="country_of_birth" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ssn">Social Security Number</label>
+          <input type="text" id="ssn" name="ssn" placeholder="XXX-XX-XXXX">
+        </div>
+        <div class="form-group">
+          <label for="aNumber">USCIS A-Number</label>
+          <input type="text" id="aNumber" name="a_number" placeholder="A-XXXXXXXXX">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="passportNumber">Passport Number <span class="required">*</span></label>
+          <input type="text" id="passportNumber" name="passport_number" required>
+        </div>
+      </div>
+
+      <div class="section-label">Current U.S. Address</div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="street">Street Address <span class="required">*</span></label>
+          <input type="text" id="street" name="street" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City <span class="required">*</span></label>
+          <input type="text" id="city" name="city" required>
+        </div>
+        <div class="form-group">
+          <label for="state">State <span class="required">*</span></label>
+          <input type="text" id="state" name="state" required>
+        </div>
+        <div class="form-group">
+          <label for="zip">ZIP Code <span class="required">*</span></label>
+          <input type="text" id="zip" name="zip" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStep(2)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Travel Details -->
+  <div class="step" id="step2">
+    <div class="form-card">
+      <h2>Step 2: Travel Details</h2>
+      <p class="step-desc">Provide information about your planned travel outside the United States.</p>
+
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="travelPurpose">Purpose of Travel <span class="required">*</span></label>
+          <select id="travelPurpose" name="travel_purpose" required>
+            <option value="">-- Select Purpose --</option>
+            <option value="family_emergency">Family Emergency</option>
+            <option value="business">Business</option>
+            <option value="humanitarian">Humanitarian</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="countriesVisit">Countries to be Visited <span class="required">*</span></label>
+          <input type="text" id="countriesVisit" name="countries_to_visit" placeholder="e.g., India, United Kingdom" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="departureDate">Planned Departure Date <span class="required">*</span></label>
+          <input type="date" id="departureDate" name="departure_date" required>
+        </div>
+        <div class="form-group">
+          <label for="returnDate">Expected Return Date <span class="required">*</span></label>
+          <input type="date" id="returnDate" name="return_date" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="travelReason">Detailed Reason for Travel <span class="required">*</span></label>
+          <textarea id="travelReason" name="travel_reason" placeholder="Explain why you need to travel outside the U.S. and why it cannot be postponed..." required></textarea>
+          <div class="hint">Provide a clear explanation — this is important for your application.</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStep(1)">&larr; Previous</button>
+        <button class="btn btn-primary" onclick="goToStep(3)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Current Immigration Status -->
+  <div class="step" id="step3">
+    <div class="form-card">
+      <h2>Step 3: Current Immigration Status</h2>
+      <p class="step-desc">Provide details about your current immigration status and pending applications.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="currentVisa">Current Visa Type <span class="required">*</span></label>
+          <select id="currentVisa" name="current_visa" required>
+            <option value="">-- Select Visa Type --</option>
+            <option value="H-1B">H-1B</option>
+            <option value="H-4">H-4</option>
+            <option value="F-1">F-1</option>
+            <option value="L-1">L-1</option>
+            <option value="B-1/B-2">B-1/B-2</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pendingAppType">Pending Application Type <span class="required">*</span></label>
+          <select id="pendingAppType" name="pending_app_type" required>
+            <option value="">-- Select --</option>
+            <option value="I-485">I-485 (Adjustment of Status)</option>
+            <option value="I-589">I-589 (Asylum)</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="pendingReceipt">Pending Application Receipt Number <span class="required">*</span></label>
+          <input type="text" id="pendingReceipt" name="pending_receipt" placeholder="IOE/MSC-XXXXXXXXXX" required>
+        </div>
+        <div class="form-group">
+          <label for="dateFiled">Date Filed</label>
+          <input type="date" id="dateFiled" name="date_filed">
+        </div>
+      </div>
+
+      <div class="radio-group">
+        <span class="question">Have you traveled outside the U.S. since filing?</span>
+        <label><input type="radio" name="traveled_since_filing" value="yes"> Yes</label>
+        <label><input type="radio" name="traveled_since_filing" value="no"> No</label>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStep(2)">&larr; Previous</button>
+        <button class="btn btn-primary" onclick="goToStep(4)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: Supporting Documents -->
+  <div class="step" id="step4">
+    <div class="form-card">
+      <h2>Step 4: Supporting Documents</h2>
+      <p class="step-desc">Upload the required documents for your travel document application.</p>
+
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="docPassport">Passport Copy <span class="required">*</span></label>
+          <input type="file" id="docPassport" name="doc_passport" accept=".pdf,.jpg,.png">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="docI94">I-94 Arrival/Departure Record <span class="required">*</span></label>
+          <input type="file" id="docI94" name="doc_i94" accept=".pdf,.jpg,.png">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="docPhotos">Passport-Style Photos (2) <span class="required">*</span></label>
+          <input type="file" id="docPhotos" name="doc_photos" accept=".pdf,.jpg,.png" multiple>
+          <div class="hint">Two identical 2x2 inch color photos taken within the last 30 days</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="docPendingReceipt">Pending Application Receipt (I-797) <span class="required">*</span></label>
+          <input type="file" id="docPendingReceipt" name="doc_pending_receipt" accept=".pdf,.jpg,.png">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="docItinerary">Travel Itinerary</label>
+          <input type="file" id="docItinerary" name="doc_itinerary" accept=".pdf,.jpg,.png">
+          <div class="hint">Flight bookings, hotel reservations, or other travel plans</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStep(3)">&larr; Previous</button>
+        <button class="btn btn-primary" onclick="goToStep(5)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5: Review & Submit -->
+  <div class="step" id="step5">
+    <div class="form-card">
+      <h2>Step 5: Review &amp; Submit</h2>
+      <p class="step-desc">Review all information carefully before submitting your application.</p>
+
+      <div id="reviewContent"></div>
+
+      <div style="margin-top: 24px; padding: 16px; background: #fdf3e7; border: 1px solid #e5a000; border-radius: 4px;">
+        <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:14px;">
+          <input type="checkbox" id="certCheckbox" style="margin-top:3px;">
+          <span>I certify, under penalty of perjury under the laws of the United States, that the information provided with this application is all true and correct. <strong>(DEMO — no real submission will occur)</strong></span>
+        </label>
+      </div>
+
+      <div style="margin-top:12px; padding:12px; background:#fef0f0; border:1px solid #d63e04; border-radius:4px; font-size:13px; color:#d63e04;">
+        <strong>WARNING:</strong> Do NOT travel outside the United States until you have received your Advance Parole document. Traveling without it may result in abandonment of your pending application.
+      </div>
+
+      <div class="btn-row" style="margin-top:20px;">
+        <button class="btn btn-secondary" onclick="goToStep(4)">&larr; Previous</button>
+        <button class="btn btn-submit" id="submitBtn" disabled onclick="submitForm()">Submit Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="step" id="stepConfirmation">
+    <div class="form-card confirmation">
+      <div class="check-icon">&#10003;</div>
+      <h2>Application Received</h2>
+      <p style="font-size:17px; color:#212121; font-weight:600;">Form I-131 &mdash; Application for Travel Document (Advance Parole)</p>
+      <div class="receipt">Receipt Number: IOE-0912345683</div>
+      <p>Your Form I-131 application has been received. You will receive a confirmation email with your receipt number and next steps.</p>
+      <p style="margin-top:16px; font-weight:600; color:#d63e04;">REMINDER: Do not travel until you receive the physical Advance Parole document.</p>
+      <p style="margin-top:24px; font-size:13px; color:#d63e04; font-weight:600;">
+        This is a DEMO submission. No real application has been filed with USCIS.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  DEMO ONLY &mdash; This is not affiliated with or endorsed by U.S. Citizenship and Immigration Services.<br>
+  For official USCIS forms, visit <strong>uscis.gov</strong>.
+</div>
+
+<script>
+  var currentStep = 1;
+  var totalSteps = 5;
+
+  function goToStep(step) {
+    if (step < 1 || step > totalSteps) return;
+    var steps = document.querySelectorAll('.step');
+    for (var i = 0; i < steps.length; i++) steps[i].classList.remove('active');
+    document.getElementById('step' + step).classList.add('active');
+    currentStep = step;
+    document.getElementById('progressBar').style.width = (step / totalSteps * 100) + '%';
+    for (var s = 1; s <= totalSteps; s++) {
+      var el = document.getElementById('pStep' + s);
+      el.className = '';
+      if (s < step) el.className = 'completed';
+      if (s === step) el.className = 'active';
+    }
+    if (step === 5) buildReview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('certCheckbox').addEventListener('change', function() {
+    document.getElementById('submitBtn').disabled = !this.checked;
+  });
+
+  function val(id) {
+    var el = document.getElementById(id);
+    if (!el) return '';
+    if (el.type === 'file') return el.files && el.files.length > 0 ? el.files[0].name : 'Not uploaded';
+    if (el.tagName === 'SELECT') return el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : '';
+    return el.value || '';
+  }
+
+  function radioVal(name) {
+    var checked = document.querySelector('input[name="' + name + '"]:checked');
+    return checked ? checked.value : '';
+  }
+
+  function buildReview() {
+    var html = '';
+    html += '<div class="review-section"><h3>1. Applicant Information</h3><table class="review-table">';
+    html += row('First Name', val('firstName'));
+    html += row('Last Name', val('lastName'));
+    html += row('Date of Birth', val('dob'));
+    html += row('Country of Birth', val('countryBirth'));
+    html += row('SSN', val('ssn') || 'N/A');
+    html += row('A-Number', val('aNumber') || 'N/A');
+    html += row('Passport Number', val('passportNumber'));
+    html += row('Address', val('street') + ', ' + val('city') + ', ' + val('state') + ' ' + val('zip'));
+    html += row('Phone', val('phone'));
+    html += row('Email', val('email'));
+    html += '</table></div>';
+
+    html += '<div class="review-section"><h3>2. Travel Details</h3><table class="review-table">';
+    html += row('Purpose', val('travelPurpose'));
+    html += row('Countries', val('countriesVisit'));
+    html += row('Departure Date', val('departureDate'));
+    html += row('Return Date', val('returnDate'));
+    html += row('Reason', val('travelReason'));
+    html += '</table></div>';
+
+    html += '<div class="review-section"><h3>3. Immigration Status</h3><table class="review-table">';
+    html += row('Current Visa', val('currentVisa'));
+    html += row('Pending Application', val('pendingAppType'));
+    html += row('Receipt Number', val('pendingReceipt'));
+    html += row('Date Filed', val('dateFiled'));
+    html += row('Traveled Since Filing', radioVal('traveled_since_filing'));
+    html += '</table></div>';
+
+    html += '<div class="review-section"><h3>4. Documents</h3><table class="review-table">';
+    html += row('Passport Copy', val('docPassport'));
+    html += row('I-94 Record', val('docI94'));
+    html += row('Photos', val('docPhotos'));
+    html += row('Pending Receipt', val('docPendingReceipt'));
+    html += row('Travel Itinerary', val('docItinerary'));
+    html += '</table></div>';
+
+    document.getElementById('reviewContent').innerHTML = html;
+  }
+
+  function row(label, value) {
+    return '<tr><td>' + escapeHtml(label) + '</td><td>' + escapeHtml(value) + '</td></tr>';
+  }
+
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+  }
+
+  function submitForm() {
+    if (!document.getElementById('certCheckbox').checked) return;
+    var steps = document.querySelectorAll('.step');
+    for (var i = 0; i < steps.length; i++) steps[i].classList.remove('active');
+    document.getElementById('stepConfirmation').classList.add('active');
+    document.getElementById('progressBar').style.width = '100%';
+    for (var s = 1; s <= totalSteps; s++) document.getElementById('pStep' + s).className = 'completed';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

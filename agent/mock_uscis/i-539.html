@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form I-539 | Application to Extend/Change Nonimmigrant Status</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Source Sans Pro", Arial, Helvetica, sans-serif; background: #f1f1f1; color: #212121; line-height: 1.6; }
+
+  /* Demo banner */
+  .demo-banner {
+    background: #d63e04; color: #fff; text-align: center; padding: 10px;
+    font-weight: 700; font-size: 15px; letter-spacing: 1px; position: sticky; top: 0; z-index: 1000;
+  }
+
+  /* Header */
+  .header {
+    background: #112e51; color: #fff; padding: 16px 32px; display: flex;
+    align-items: center; gap: 16px;
+  }
+  .header img { height: 44px; }
+  .header-text h1 { font-size: 20px; font-weight: 700; }
+  .header-text p { font-size: 13px; opacity: 0.85; }
+
+  /* Sub-header */
+  .sub-header {
+    background: #205493; color: #fff; padding: 10px 32px; font-size: 14px;
+  }
+
+  /* Main container */
+  .container { max-width: 800px; margin: 24px auto; padding: 0 16px; }
+
+  /* Progress bar */
+  .progress-wrapper { margin-bottom: 24px; }
+  .progress-steps {
+    display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: #5b616b;
+  }
+  .progress-steps span { flex: 1; text-align: center; padding: 4px 2px; position: relative; }
+  .progress-steps span.active { color: #205493; font-weight: 700; }
+  .progress-steps span.completed { color: #2e8540; font-weight: 600; }
+  .progress-bar-track {
+    height: 8px; background: #d6d7d9; border-radius: 4px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: #205493; border-radius: 4px; transition: width 0.3s ease;
+  }
+
+  /* Form card */
+  .form-card {
+    background: #fff; border: 1px solid #d6d7d9; border-radius: 4px;
+    padding: 32px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .form-card h2 {
+    font-size: 22px; color: #112e51; margin-bottom: 4px; border-bottom: 3px solid #205493;
+    padding-bottom: 8px;
+  }
+  .form-card .step-desc {
+    font-size: 14px; color: #5b616b; margin-bottom: 20px; margin-top: 4px;
+  }
+
+  /* Form fields */
+  .form-row { display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .form-group { flex: 1; min-width: 220px; margin-bottom: 8px; }
+  .form-group.full { flex-basis: 100%; }
+  .form-group label {
+    display: block; font-size: 14px; font-weight: 600; color: #323a45; margin-bottom: 4px;
+  }
+  .form-group label .required { color: #d63e04; margin-left: 2px; }
+  .form-group input,
+  .form-group select {
+    width: 100%; padding: 10px 12px; font-size: 15px; border: 1px solid #aeb0b5;
+    border-radius: 3px; background: #fff; color: #212121; transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none; border-color: #205493; box-shadow: 0 0 0 2px rgba(32,84,147,0.25);
+  }
+  .form-group input[type="file"] {
+    padding: 8px; font-size: 13px; border-style: dashed; background: #f9fafb;
+  }
+  .form-group .hint { font-size: 12px; color: #5b616b; margin-top: 2px; }
+
+  /* Section divider inside a step */
+  .section-label {
+    font-size: 16px; font-weight: 700; color: #205493; margin: 20px 0 12px;
+    border-bottom: 1px solid #d6d7d9; padding-bottom: 4px;
+  }
+
+  /* Buttons */
+  .btn-row { display: flex; justify-content: space-between; margin-top: 8px; }
+  .btn {
+    padding: 12px 32px; font-size: 15px; font-weight: 600; border: none; border-radius: 4px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-primary { background: #205493; color: #fff; }
+  .btn-primary:hover { background: #112e51; }
+  .btn-secondary { background: #d6d7d9; color: #212121; }
+  .btn-secondary:hover { background: #aeb0b5; }
+  .btn-submit { background: #2e8540; color: #fff; }
+  .btn-submit:hover { background: #226832; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Review table */
+  .review-section { margin-bottom: 20px; }
+  .review-section h3 { font-size: 16px; color: #205493; margin-bottom: 8px; }
+  .review-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .review-table td { padding: 6px 10px; border-bottom: 1px solid #e8e8e8; }
+  .review-table td:first-child { font-weight: 600; color: #323a45; width: 40%; }
+  .review-table td:last-child { color: #212121; }
+
+  /* Certification */
+  .cert-box {
+    background: #fef0c7; border: 1px solid #e5a000; border-radius: 4px;
+    padding: 16px; margin: 16px 0; font-size: 14px;
+  }
+  .cert-box label { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; cursor: pointer; }
+  .cert-box input[type="checkbox"] { margin-top: 3px; width: 18px; height: 18px; }
+
+  /* Confirmation */
+  .confirmation {
+    text-align: center; padding: 40px 20px;
+  }
+  .confirmation .check-icon {
+    width: 72px; height: 72px; background: #2e8540; color: #fff; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 36px;
+    margin-bottom: 16px;
+  }
+  .confirmation h2 { color: #2e8540; margin-bottom: 8px; }
+  .confirmation .receipt {
+    font-size: 22px; font-weight: 700; color: #112e51; background: #e8f4fd;
+    display: inline-block; padding: 10px 24px; border-radius: 4px; margin: 12px 0;
+    border: 1px solid #205493;
+  }
+  .confirmation p { max-width: 560px; margin: 8px auto; font-size: 15px; color: #5b616b; }
+
+  /* Hidden steps */
+  .step { display: none; }
+  .step.active { display: block; }
+
+  /* Footer */
+  .footer {
+    background: #112e51; color: #fff; text-align: center; padding: 16px;
+    font-size: 12px; margin-top: 40px; opacity: 0.9;
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">DEMO -- NOT REAL USCIS -- FOR DEMONSTRATION PURPOSES ONLY</div>
+
+<div class="header">
+  <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="#fff" stroke-width="2"/><text x="22" y="27" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">US</text></svg>
+  <div class="header-text">
+    <h1>U.S. Citizenship and Immigration Services</h1>
+    <p>Department of Homeland Security</p>
+  </div>
+</div>
+<div class="sub-header">Form I-539 &mdash; Application to Extend/Change Nonimmigrant Status</div>
+
+<div class="container">
+
+  <!-- Progress bar -->
+  <div class="progress-wrapper">
+    <div class="progress-steps" id="progressSteps">
+      <span id="pStep1" class="active">1. Applicant Info</span>
+      <span id="pStep2">2. Current Status</span>
+      <span id="pStep3">3. H-1B Holder</span>
+      <span id="pStep4">4. Documents</span>
+      <span id="pStep5">5. Review</span>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressBar" style="width: 20%"></div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 1: Applicant Information ============ -->
+  <div class="step active" id="step1">
+    <div class="form-card">
+      <h2>Step 1: Applicant Information</h2>
+      <p class="step-desc">Provide personal details for the applicant seeking to extend or change nonimmigrant status.</p>
+
+      <div class="section-label">Personal Details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name <span class="required">*</span></label>
+          <input type="text" id="firstName" name="firstName" required autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name <span class="required">*</span></label>
+          <input type="text" id="lastName" name="lastName" required autocomplete="family-name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dob">Date of Birth <span class="required">*</span></label>
+          <input type="date" id="dob" name="dob" required>
+        </div>
+        <div class="form-group">
+          <label for="countryBirth">Country of Birth <span class="required">*</span></label>
+          <input type="text" id="countryBirth" name="countryBirth" required placeholder="e.g. India">
+        </div>
+      </div>
+
+      <div class="section-label">Travel Documents</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="passportNumber">Passport Number <span class="required">*</span></label>
+          <input type="text" id="passportNumber" name="passportNumber" required placeholder="e.g. Z1234567">
+        </div>
+        <div class="form-group">
+          <label for="passportExpiry">Passport Expiry Date <span class="required">*</span></label>
+          <input type="date" id="passportExpiry" name="passportExpiry" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="i94Number">I-94 Arrival/Departure Number <span class="required">*</span></label>
+          <input type="text" id="i94Number" name="i94Number" required placeholder="11-digit number">
+          <p class="hint">Found on your I-94 record at i94.cbp.dhs.gov</p>
+        </div>
+        <div class="form-group">
+          <label for="aNumber">A-Number (if any)</label>
+          <input type="text" id="aNumber" name="aNumber" placeholder="A-0XXXXXXXX">
+          <p class="hint">Leave blank if not applicable</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ssn">Social Security Number (if any)</label>
+          <input type="text" id="ssn" name="ssn" placeholder="XXX-XX-XXXX">
+          <p class="hint">Leave blank if not applicable</p>
+        </div>
+      </div>
+
+      <div class="section-label">Current U.S. Address</div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label for="street">Street Address <span class="required">*</span></label>
+          <input type="text" id="street" name="street" required placeholder="123 Main St, Apt 4B" autocomplete="street-address">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City <span class="required">*</span></label>
+          <input type="text" id="city" name="city" required autocomplete="address-level2">
+        </div>
+        <div class="form-group">
+          <label for="state">State <span class="required">*</span></label>
+          <input type="text" id="state" name="state" required placeholder="e.g. CA" autocomplete="address-level1">
+        </div>
+        <div class="form-group">
+          <label for="zip">ZIP Code <span class="required">*</span></label>
+          <input type="text" id="zip" name="zip" required placeholder="e.g. 90210" autocomplete="postal-code">
+        </div>
+      </div>
+
+      <div class="section-label">Contact Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="phone">Phone Number <span class="required">*</span></label>
+          <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" name="email" required placeholder="applicant@example.com" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStep(2)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 2: Current Immigration Status ============ -->
+  <div class="step" id="step2">
+    <div class="form-card">
+      <h2>Step 2: Current Immigration Status</h2>
+      <p class="step-desc">Provide details about your current nonimmigrant status and requested change or extension.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="currentVisaType">Current Visa Type <span class="required">*</span></label>
+          <select id="currentVisaType" name="currentVisaType" required>
+            <option value="">-- Select --</option>
+            <option value="H-4">H-4</option>
+            <option value="B-1">B-1</option>
+            <option value="B-2">B-2</option>
+            <option value="F-1">F-1</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="i94Expiration">I-94 Expiration Date <span class="required">*</span></label>
+          <input type="date" id="i94Expiration" name="i94Expiration" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="lastEntryDate">Date of Last Entry to U.S. <span class="required">*</span></label>
+          <input type="date" id="lastEntryDate" name="lastEntryDate" required>
+        </div>
+        <div class="form-group">
+          <label for="portOfEntry">Port of Entry <span class="required">*</span></label>
+          <input type="text" id="portOfEntry" name="portOfEntry" required placeholder="e.g. JFK, LAX, SFO">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="requestedStatus">Requested Status <span class="required">*</span></label>
+          <select id="requestedStatus" name="requestedStatus" required>
+            <option value="">-- Select --</option>
+            <option value="H-4 Extension">H-4 Extension</option>
+            <option value="Change of Status">Change of Status</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="requestedStayUntil">Requested Stay Until <span class="required">*</span></label>
+          <input type="date" id="requestedStayUntil" name="requestedStayUntil" required>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStep(1)">&larr; Previous</button>
+        <button class="btn btn-primary" onclick="goToStep(3)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 3: Principal H-1B Holder Details ============ -->
+  <div class="step" id="step3">
+    <div class="form-card">
+      <h2>Step 3: Principal H-1B Holder Details</h2>
+      <p class="step-desc">Information about the principal H-1B visa holder on whose petition this application is based.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="h1bFullName">H-1B Holder Full Name <span class="required">*</span></label>
+          <input type="text" id="h1bFullName" name="h1bFullName" required placeholder="First and Last Name">
+        </div>
+        <div class="form-group">
+          <label for="h1bANumber">H-1B Holder A-Number <span class="required">*</span></label>
+          <input type="text" id="h1bANumber" name="h1bANumber" required placeholder="A-0XXXXXXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="h1bPassport">H-1B Holder Passport Number <span class="required">*</span></label>
+          <input type="text" id="h1bPassport" name="h1bPassport" required>
+        </div>
+        <div class="form-group">
+          <label for="i797Number">I-797 Approval Notice Number <span class="required">*</span></label>
+          <input type="text" id="i797Number" name="i797Number" required placeholder="e.g. EAC-XX-XXX-XXXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="h1bEmployer">H-1B Employer Name <span class="required">*</span></label>
+          <input type="text" id="h1bEmployer" name="h1bEmployer" required placeholder="e.g. Acme Corp">
+        </div>
+        <div class="form-group">
+          <label for="relationship">Relationship to Applicant <span class="required">*</span></label>
+          <select id="relationship" name="relationship" required>
+            <option value="">-- Select --</option>
+            <option value="Spouse">Spouse</option>
+            <option value="Parent">Parent</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStep(2)">&larr; Previous</button>
+        <button class="btn btn-primary" onclick="goToStep(4)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 4: Supporting Documents ============ -->
+  <div class="step" id="step4">
+    <div class="form-card">
+      <h2>Step 4: Supporting Documents</h2>
+      <p class="step-desc">Upload required supporting documents. Accepted formats: PDF, JPG, PNG (max 10 MB each).</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="docPassport">Passport Copy <span class="required">*</span></label>
+          <input type="file" id="docPassport" name="docPassport" accept=".pdf,.jpg,.jpeg,.png" required>
+          <p class="hint">Upload a clear copy of the applicant's passport bio page</p>
+        </div>
+        <div class="form-group">
+          <label for="docI94">I-94 Record <span class="required">*</span></label>
+          <input type="file" id="docI94" name="docI94" accept=".pdf,.jpg,.jpeg,.png" required>
+          <p class="hint">Download from i94.cbp.dhs.gov</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="docMarriage">Marriage Certificate / Birth Certificate <span class="required">*</span></label>
+          <input type="file" id="docMarriage" name="docMarriage" accept=".pdf,.jpg,.jpeg,.png" required>
+          <p class="hint">Proof of relationship to the H-1B holder</p>
+        </div>
+        <div class="form-group">
+          <label for="docI797">H-1B Approval Notice (I-797) <span class="required">*</span></label>
+          <input type="file" id="docI797" name="docI797" accept=".pdf,.jpg,.jpeg,.png" required>
+          <p class="hint">Current I-797 approval notice for the H-1B holder</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="docH1bPassport">H-1B Holder's Passport Copy <span class="required">*</span></label>
+          <input type="file" id="docH1bPassport" name="docH1bPassport" accept=".pdf,.jpg,.jpeg,.png" required>
+          <p class="hint">Bio page of the principal H-1B holder's passport</p>
+        </div>
+        <div class="form-group">
+          <label for="docPayStubs">H-1B Holder's Pay Stubs <span class="required">*</span></label>
+          <input type="file" id="docPayStubs" name="docPayStubs" accept=".pdf,.jpg,.jpeg,.png" required>
+          <p class="hint">Most recent 2-3 pay stubs</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStep(3)">&larr; Previous</button>
+        <button class="btn btn-primary" onclick="goToStep(5)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 5: Review & Submit ============ -->
+  <div class="step" id="step5">
+    <div class="form-card">
+      <h2>Step 5: Review &amp; Submit</h2>
+      <p class="step-desc">Please review all information carefully before submitting your application.</p>
+
+      <div id="reviewContent"></div>
+
+      <div class="cert-box">
+        <label>
+          <input type="checkbox" id="certCheckbox">
+          I certify, under penalty of perjury under the laws of the United States, that the information provided in this application is true, correct, and complete. I understand that this is a <strong>DEMO application</strong> and will not be submitted to USCIS.
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="goToStep(4)">&larr; Previous</button>
+        <button class="btn btn-submit" id="submitBtn" onclick="submitForm()" disabled>Submit Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Confirmation ============ -->
+  <div class="step" id="stepConfirmation">
+    <div class="form-card confirmation">
+      <div class="check-icon">&#10003;</div>
+      <h2>Application Received</h2>
+      <p style="font-size:17px; color:#212121; font-weight:600;">Form I-539 &mdash; Application to Extend/Change Nonimmigrant Status</p>
+      <div class="receipt">Receipt Number: IOE-0912345679</div>
+      <p>Your Form I-539 application has been received and is being processed. Please save your receipt number for future reference.</p>
+      <p style="margin-top:16px;">You will receive a confirmation notice by mail at the address provided. You can check your case status online using your receipt number.</p>
+      <p style="margin-top:24px; font-size:13px; color:#d63e04; font-weight:600;">
+        This is a DEMO submission. No real application has been filed with USCIS.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  DEMO ONLY &mdash; This is not affiliated with or endorsed by U.S. Citizenship and Immigration Services.<br>
+  For official USCIS forms, visit <strong>uscis.gov</strong>.
+</div>
+
+<script>
+  var currentStep = 1;
+  var totalSteps = 5;
+
+  function goToStep(step) {
+    if (step < 1 || step > totalSteps) return;
+
+    // Hide all steps
+    var steps = document.querySelectorAll('.step');
+    for (var i = 0; i < steps.length; i++) {
+      steps[i].classList.remove('active');
+    }
+
+    // Show target step
+    document.getElementById('step' + step).classList.add('active');
+    currentStep = step;
+
+    // Update progress bar
+    var pct = (step / totalSteps) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+
+    // Update step labels
+    for (var s = 1; s <= totalSteps; s++) {
+      var el = document.getElementById('pStep' + s);
+      el.className = '';
+      if (s < step) el.className = 'completed';
+      if (s === step) el.className = 'active';
+    }
+
+    // If review step, build summary
+    if (step === 5) {
+      buildReview();
+    }
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Enable submit only when checkbox is checked
+  document.getElementById('certCheckbox').addEventListener('change', function() {
+    document.getElementById('submitBtn').disabled = !this.checked;
+  });
+
+  function val(id) {
+    var el = document.getElementById(id);
+    if (!el) return '';
+    if (el.type === 'file') {
+      return el.files && el.files.length > 0 ? el.files[0].name : 'Not uploaded';
+    }
+    if (el.tagName === 'SELECT') {
+      return el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : '';
+    }
+    return el.value || '';
+  }
+
+  function buildReview() {
+    var html = '';
+
+    // Section 1: Applicant Info
+    html += '<div class="review-section">';
+    html += '<h3>1. Applicant Information</h3>';
+    html += '<table class="review-table">';
+    html += row('First Name', val('firstName'));
+    html += row('Last Name', val('lastName'));
+    html += row('Date of Birth', val('dob'));
+    html += row('Country of Birth', val('countryBirth'));
+    html += row('Passport Number', val('passportNumber'));
+    html += row('Passport Expiry', val('passportExpiry'));
+    html += row('I-94 Number', val('i94Number'));
+    html += row('A-Number', val('aNumber') || 'N/A');
+    html += row('SSN', val('ssn') || 'N/A');
+    html += row('Address', val('street') + ', ' + val('city') + ', ' + val('state') + ' ' + val('zip'));
+    html += row('Phone', val('phone'));
+    html += row('Email', val('email'));
+    html += '</table></div>';
+
+    // Section 2: Current Status
+    html += '<div class="review-section">';
+    html += '<h3>2. Current Immigration Status</h3>';
+    html += '<table class="review-table">';
+    html += row('Current Visa Type', val('currentVisaType'));
+    html += row('I-94 Expiration Date', val('i94Expiration'));
+    html += row('Date of Last Entry', val('lastEntryDate'));
+    html += row('Port of Entry', val('portOfEntry'));
+    html += row('Requested Status', val('requestedStatus'));
+    html += row('Requested Stay Until', val('requestedStayUntil'));
+    html += '</table></div>';
+
+    // Section 3: H-1B Holder
+    html += '<div class="review-section">';
+    html += '<h3>3. Principal H-1B Holder Details</h3>';
+    html += '<table class="review-table">';
+    html += row('H-1B Holder Name', val('h1bFullName'));
+    html += row('H-1B Holder A-Number', val('h1bANumber'));
+    html += row('H-1B Holder Passport', val('h1bPassport'));
+    html += row('I-797 Approval Number', val('i797Number'));
+    html += row('Employer', val('h1bEmployer'));
+    html += row('Relationship', val('relationship'));
+    html += '</table></div>';
+
+    // Section 4: Documents
+    html += '<div class="review-section">';
+    html += '<h3>4. Supporting Documents</h3>';
+    html += '<table class="review-table">';
+    html += row('Passport Copy', val('docPassport'));
+    html += row('I-94 Record', val('docI94'));
+    html += row('Marriage/Birth Certificate', val('docMarriage'));
+    html += row('I-797 Approval Notice', val('docI797'));
+    html += row("H-1B Holder's Passport", val('docH1bPassport'));
+    html += row("H-1B Holder's Pay Stubs", val('docPayStubs'));
+    html += '</table></div>';
+
+    document.getElementById('reviewContent').innerHTML = html;
+  }
+
+  function row(label, value) {
+    return '<tr><td>' + escapeHtml(label) + '</td><td>' + escapeHtml(value) + '</td></tr>';
+  }
+
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(str));
+    return div.innerHTML;
+  }
+
+  function submitForm() {
+    if (!document.getElementById('certCheckbox').checked) return;
+
+    // Hide all steps
+    var steps = document.querySelectorAll('.step');
+    for (var i = 0; i < steps.length; i++) {
+      steps[i].classList.remove('active');
+    }
+
+    // Show confirmation
+    document.getElementById('stepConfirmation').classList.add('active');
+
+    // Fill progress bar
+    document.getElementById('progressBar').style.width = '100%';
+    for (var s = 1; s <= totalSteps; s++) {
+      document.getElementById('pStep' + s).className = 'completed';
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>

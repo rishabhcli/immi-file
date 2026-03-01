@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+browser-use
+browser-use-sdk
+langchain-openai
+lmnr[all]
+supermemory
+agentmail
+dedalus-labs
+pymongo
+motor
+python-dotenv
+httpx

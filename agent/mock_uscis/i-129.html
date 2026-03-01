@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I-129 Petition for Nonimmigrant Worker (H-1B)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans Pro', Arial, sans-serif; background: #f1f1f1; color: #212121; }
+
+  /* Demo banner */
+  .demo-banner {
+    background: #d32f2f; color: #fff; text-align: center; padding: 10px;
+    font-weight: 700; font-size: 15px; letter-spacing: 1px; position: sticky; top: 0; z-index: 100;
+  }
+
+  /* Header */
+  .header {
+    background: #003366; color: #fff; padding: 16px 32px; display: flex;
+    align-items: center; gap: 16px; border-bottom: 4px solid #b31942;
+  }
+  .header h1 { font-size: 20px; font-weight: 600; }
+  .header small { display: block; font-size: 13px; font-weight: 400; opacity: .85; }
+
+  /* Layout */
+  .container { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+
+  /* Progress bar */
+  .progress-wrap { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px; }
+  .progress-steps { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .progress-steps .step-label {
+    font-size: 12px; text-align: center; flex: 1; padding: 4px 2px;
+    color: #555; transition: color .2s;
+  }
+  .progress-steps .step-label.active { color: #003366; font-weight: 700; }
+  .progress-steps .step-label.done { color: #2e7d32; }
+  .progress-bar-bg { height: 8px; background: #ddd; border-radius: 4px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: #003366; border-radius: 4px; transition: width .4s ease; }
+
+  /* Form card */
+  .form-card {
+    background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  .form-card h2 { color: #003366; font-size: 22px; margin-bottom: 4px; }
+  .form-card .subtitle { color: #555; font-size: 14px; margin-bottom: 20px; }
+
+  /* Field grid */
+  .field-row { display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .field { flex: 1; min-width: 200px; display: flex; flex-direction: column; }
+  .field label { font-size: 13px; font-weight: 600; color: #333; margin-bottom: 4px; }
+  .field label .req { color: #d32f2f; }
+  .field input, .field select, .field textarea {
+    padding: 9px 12px; border: 1px solid #aaa; border-radius: 4px; font-size: 14px;
+    font-family: inherit; transition: border-color .2s;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: #003366; box-shadow: 0 0 0 2px rgba(0,51,102,.15); }
+
+  /* Section divider */
+  .section-title { font-size: 16px; font-weight: 700; color: #003366; margin: 24px 0 12px; border-bottom: 2px solid #003366; padding-bottom: 4px; }
+
+  /* Radio / checkbox row */
+  .radio-row { display: flex; gap: 20px; align-items: center; margin-bottom: 16px; }
+  .radio-row label { font-weight: 400; font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .radio-row .question { font-size: 14px; font-weight: 600; color: #333; min-width: 300px; }
+
+  /* Upload list */
+  .upload-list { list-style: none; }
+  .upload-list li {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 10px;
+    background: #fafafa;
+  }
+  .upload-list li .doc-name { font-weight: 600; font-size: 14px; }
+  .upload-list li input[type="file"] { font-size: 13px; }
+
+  /* Buttons */
+  .btn-row { display: flex; justify-content: space-between; margin-top: 24px; }
+  .btn {
+    padding: 10px 28px; border: none; border-radius: 4px; font-size: 15px;
+    font-weight: 600; cursor: pointer; transition: background .2s;
+  }
+  .btn-primary { background: #003366; color: #fff; }
+  .btn-primary:hover { background: #004080; }
+  .btn-secondary { background: #fff; color: #003366; border: 2px solid #003366; }
+  .btn-secondary:hover { background: #e8eef4; }
+  .btn-submit { background: #2e7d32; color: #fff; }
+  .btn-submit:hover { background: #388e3c; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* Review summary */
+  .review-section { margin-bottom: 20px; }
+  .review-section h3 { color: #003366; font-size: 16px; margin-bottom: 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  .review-row { display: flex; padding: 6px 0; font-size: 14px; }
+  .review-label { font-weight: 600; color: #555; min-width: 200px; }
+  .review-value { color: #212121; }
+
+  /* Certification */
+  .cert-box {
+    background: #fff8e1; border: 1px solid #ffe082; border-radius: 4px; padding: 16px;
+    margin: 20px 0; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .cert-box input[type="checkbox"] { margin-top: 3px; }
+  .cert-box label { font-size: 13px; color: #333; line-height: 1.5; cursor: pointer; }
+
+  /* Confirmation */
+  .confirmation {
+    text-align: center; padding: 40px 20px;
+  }
+  .confirmation .check-icon {
+    width: 64px; height: 64px; background: #2e7d32; border-radius: 50%; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center; color: #fff; font-size: 32px;
+  }
+  .confirmation h2 { color: #2e7d32; margin-bottom: 12px; }
+  .confirmation .receipt { font-size: 22px; font-weight: 700; color: #003366; margin: 16px 0; }
+  .confirmation p { font-size: 14px; color: #555; margin-bottom: 8px; }
+
+  /* Hidden step */
+  .step { display: none; }
+  .step.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">DEMO — NOT REAL USCIS</div>
+
+<div class="header">
+  <div>
+    <h1>Form I-129 — Petition for Nonimmigrant Worker</h1>
+    <small>U.S. Citizenship and Immigration Services | Department of Homeland Security</small>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Progress Bar -->
+  <div class="progress-wrap">
+    <div class="progress-steps">
+      <span class="step-label active" id="label-1">1. Petitioner Info</span>
+      <span class="step-label" id="label-2">2. Beneficiary Info</span>
+      <span class="step-label" id="label-3">3. Job Details</span>
+      <span class="step-label" id="label-4">4. Documents</span>
+      <span class="step-label" id="label-5">5. Review &amp; Submit</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill" style="width: 20%;"></div>
+    </div>
+  </div>
+
+  <form id="i129-form" novalidate>
+
+    <!-- Step 1: Petitioner Info -->
+    <div class="step active" id="step-1">
+      <div class="form-card">
+        <h2>Step 1: Petitioner Information</h2>
+        <p class="subtitle">Information about the employer or organization filing the petition.</p>
+
+        <div class="section-title">Company Details</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="company_name">Company Name <span class="req">*</span></label>
+            <input type="text" id="company_name" name="company_name" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="company_street">Street Address <span class="req">*</span></label>
+            <input type="text" id="company_street" name="company_street" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="company_city">City <span class="req">*</span></label>
+            <input type="text" id="company_city" name="company_city" required>
+          </div>
+          <div class="field">
+            <label for="company_state">State <span class="req">*</span></label>
+            <input type="text" id="company_state" name="company_state" required maxlength="2" placeholder="e.g. CA">
+          </div>
+          <div class="field">
+            <label for="company_zip">ZIP Code <span class="req">*</span></label>
+            <input type="text" id="company_zip" name="company_zip" required maxlength="10" placeholder="e.g. 94105">
+          </div>
+        </div>
+
+        <div class="section-title">Employer Identification</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ein">Employer Identification Number (EIN) <span class="req">*</span></label>
+            <input type="text" id="ein" name="ein" required placeholder="XX-XXXXXXX">
+          </div>
+          <div class="field">
+            <label for="naics_code">NAICS Code <span class="req">*</span></label>
+            <input type="text" id="naics_code" name="naics_code" required placeholder="e.g. 541511">
+          </div>
+        </div>
+
+        <div class="section-title">Contact Person</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="contact_name">Contact Name <span class="req">*</span></label>
+            <input type="text" id="contact_name" name="contact_name" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="contact_phone">Contact Phone <span class="req">*</span></label>
+            <input type="tel" id="contact_phone" name="contact_phone" required placeholder="(XXX) XXX-XXXX">
+          </div>
+          <div class="field">
+            <label for="contact_email">Contact Email <span class="req">*</span></label>
+            <input type="email" id="contact_email" name="contact_email" required>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <span></span>
+          <button type="button" class="btn btn-primary" onclick="goToStep(2)">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Beneficiary Info -->
+    <div class="step" id="step-2">
+      <div class="form-card">
+        <h2>Step 2: Beneficiary Information</h2>
+        <p class="subtitle">Information about the individual who will work in the United States.</p>
+
+        <div class="section-title">Personal Information</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="first_name">First Name <span class="req">*</span></label>
+            <input type="text" id="first_name" name="first_name" required>
+          </div>
+          <div class="field">
+            <label for="last_name">Last Name <span class="req">*</span></label>
+            <input type="text" id="last_name" name="last_name" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="date_of_birth">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="date_of_birth" name="date_of_birth" required>
+          </div>
+          <div class="field">
+            <label for="country_of_birth">Country of Birth <span class="req">*</span></label>
+            <input type="text" id="country_of_birth" name="country_of_birth" required>
+          </div>
+        </div>
+
+        <div class="section-title">Travel &amp; Identity Documents</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="passport_number">Passport Number <span class="req">*</span></label>
+            <input type="text" id="passport_number" name="passport_number" required>
+          </div>
+          <div class="field">
+            <label for="passport_expiry">Passport Expiry Date <span class="req">*</span></label>
+            <input type="date" id="passport_expiry" name="passport_expiry" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="i94_number">I-94 Arrival/Departure Number</label>
+            <input type="text" id="i94_number" name="i94_number" placeholder="11-digit number">
+          </div>
+          <div class="field">
+            <label for="a_number">Alien Registration Number (A-Number)</label>
+            <input type="text" id="a_number" name="a_number" placeholder="A-XXXXXXXXX">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ssn">Social Security Number</label>
+            <input type="text" id="ssn" name="ssn" placeholder="XXX-XX-XXXX">
+          </div>
+        </div>
+
+        <div class="section-title">Current U.S. Address</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ben_street">Street Address <span class="req">*</span></label>
+            <input type="text" id="ben_street" name="ben_street" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ben_city">City <span class="req">*</span></label>
+            <input type="text" id="ben_city" name="ben_city" required>
+          </div>
+          <div class="field">
+            <label for="ben_state">State <span class="req">*</span></label>
+            <input type="text" id="ben_state" name="ben_state" required maxlength="2" placeholder="e.g. CA">
+          </div>
+          <div class="field">
+            <label for="ben_zip">ZIP Code <span class="req">*</span></label>
+            <input type="text" id="ben_zip" name="ben_zip" required maxlength="10" placeholder="e.g. 94105">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="goToStep(1)">Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToStep(3)">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Job Details -->
+    <div class="step" id="step-3">
+      <div class="form-card">
+        <h2>Step 3: Job Details</h2>
+        <p class="subtitle">Information about the specialty occupation position.</p>
+
+        <div class="section-title">Position Information</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="job_title">Job Title <span class="req">*</span></label>
+            <input type="text" id="job_title" name="job_title" required>
+          </div>
+          <div class="field">
+            <label for="soc_code">SOC Code <span class="req">*</span></label>
+            <input type="text" id="soc_code" name="soc_code" required placeholder="e.g. 15-1252">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="annual_salary">Annual Salary (USD) <span class="req">*</span></label>
+            <input type="number" id="annual_salary" name="annual_salary" required min="0" step="1" placeholder="e.g. 120000">
+          </div>
+          <div class="field">
+            <label for="lca_case_number">LCA Case Number <span class="req">*</span></label>
+            <input type="text" id="lca_case_number" name="lca_case_number" required placeholder="I-200-XXXXX-XXXXXX">
+          </div>
+        </div>
+
+        <div class="section-title">Worksite Information</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="worksite_address">Worksite Address <span class="req">*</span></label>
+            <input type="text" id="worksite_address" name="worksite_address" required placeholder="Full address including city, state, ZIP">
+          </div>
+        </div>
+
+        <div class="section-title">Employment Period</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="start_date">Start Date <span class="req">*</span></label>
+            <input type="date" id="start_date" name="start_date" required>
+          </div>
+          <div class="field">
+            <label for="end_date">End Date <span class="req">*</span></label>
+            <input type="date" id="end_date" name="end_date" required>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="employment_type">Full-Time / Part-Time <span class="req">*</span></label>
+            <select id="employment_type" name="employment_type" required>
+              <option value="">-- Select --</option>
+              <option value="full_time">Full-Time</option>
+              <option value="part_time">Part-Time</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="radio-row">
+          <span class="question">Is this position Cap-Exempt? <span style="color:#d32f2f">*</span></span>
+          <label><input type="radio" name="cap_exempt" value="yes" required> Yes</label>
+          <label><input type="radio" name="cap_exempt" value="no"> No</label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="goToStep(2)">Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToStep(4)">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Documents -->
+    <div class="step" id="step-4">
+      <div class="form-card">
+        <h2>Step 4: Supporting Documents</h2>
+        <p class="subtitle">Upload required supporting documentation for the petition.</p>
+
+        <ul class="upload-list">
+          <li>
+            <div>
+              <span class="doc-name">Passport Copy</span>
+              <div style="font-size:12px;color:#777;">Biographical page of valid passport</div>
+            </div>
+            <div class="field">
+              <label for="doc_passport" class="sr-only" style="position:absolute;left:-9999px;">Upload Passport</label>
+              <input type="file" id="doc_passport" name="doc_passport" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="doc-name">I-94 Record</span>
+              <div style="font-size:12px;color:#777;">Most recent I-94 arrival/departure record</div>
+            </div>
+            <div class="field">
+              <label for="doc_i94" style="position:absolute;left:-9999px;">Upload I-94</label>
+              <input type="file" id="doc_i94" name="doc_i94" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="doc-name">Employment Letter</span>
+              <div style="font-size:12px;color:#777;">Detailed offer/support letter from employer</div>
+            </div>
+            <div class="field">
+              <label for="doc_employment_letter" style="position:absolute;left:-9999px;">Upload Employment Letter</label>
+              <input type="file" id="doc_employment_letter" name="doc_employment_letter" accept=".pdf,.doc,.docx">
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="doc-name">Certified LCA</span>
+              <div style="font-size:12px;color:#777;">Certified Labor Condition Application (ETA-9035)</div>
+            </div>
+            <div class="field">
+              <label for="doc_lca" style="position:absolute;left:-9999px;">Upload LCA</label>
+              <input type="file" id="doc_lca" name="doc_lca" accept=".pdf">
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="doc-name">Degree / Credentials</span>
+              <div style="font-size:12px;color:#777;">Bachelor's degree or higher (with evaluation if foreign)</div>
+            </div>
+            <div class="field">
+              <label for="doc_degree" style="position:absolute;left:-9999px;">Upload Degree</label>
+              <input type="file" id="doc_degree" name="doc_degree" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="doc-name">Resume / CV</span>
+              <div style="font-size:12px;color:#777;">Beneficiary's current resume or curriculum vitae</div>
+            </div>
+            <div class="field">
+              <label for="doc_resume" style="position:absolute;left:-9999px;">Upload Resume</label>
+              <input type="file" id="doc_resume" name="doc_resume" accept=".pdf,.doc,.docx">
+            </div>
+          </li>
+        </ul>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="goToStep(3)">Previous</button>
+          <button type="button" class="btn btn-primary" onclick="goToStep(5)">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5: Review & Submit -->
+    <div class="step" id="step-5">
+      <div class="form-card" id="review-card">
+        <h2>Step 5: Review &amp; Submit</h2>
+        <p class="subtitle">Please review all information carefully before submitting your petition.</p>
+
+        <div id="review-summary"></div>
+
+        <div class="cert-box">
+          <input type="checkbox" id="certification" name="certification">
+          <label for="certification">
+            I certify, under penalty of perjury under the laws of the United States of America, that this petition
+            and the evidence submitted with it are all true and correct. I authorize the release of any information
+            from my records that U.S. Citizenship and Immigration Services needs to determine eligibility for the
+            benefit sought. I understand that this is a demo form and no real petition is being filed.
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="goToStep(4)">Previous</button>
+          <button type="button" class="btn btn-submit" id="submit-btn" onclick="submitForm()" disabled>Submit Petition</button>
+        </div>
+      </div>
+
+      <!-- Confirmation (hidden until submit) -->
+      <div class="form-card" id="confirmation-card" style="display:none;">
+        <div class="confirmation">
+          <div class="check-icon">&#10003;</div>
+          <h2>Petition Submitted Successfully</h2>
+          <p>Your Form I-129 petition has been received and is being processed.</p>
+          <div class="receipt">Receipt Number: IOE-0912345678</div>
+          <p><strong>Date Submitted:</strong> <span id="submit-date"></span></p>
+          <p style="margin-top:16px;">Please save your receipt number for future reference. You will receive a confirmation notice by mail.</p>
+          <p style="color:#d32f2f;font-weight:600;margin-top:16px;">This is a demo submission. No real petition has been filed with USCIS.</p>
+        </div>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  var currentStep = 1;
+  var totalSteps = 5;
+
+  function goToStep(step) {
+    // Hide current step
+    document.getElementById('step-' + currentStep).classList.remove('active');
+
+    // Show target step
+    document.getElementById('step-' + step).classList.add('active');
+
+    // Update progress bar
+    var pct = (step / totalSteps) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+
+    // Update step labels
+    for (var i = 1; i <= totalSteps; i++) {
+      var label = document.getElementById('label-' + i);
+      label.classList.remove('active', 'done');
+      if (i < step) {
+        label.classList.add('done');
+      } else if (i === step) {
+        label.classList.add('active');
+      }
+    }
+
+    currentStep = step;
+
+    // If going to review step, populate summary
+    if (step === 5) {
+      populateReview();
+    }
+
+    window.scrollTo(0, 0);
+  }
+
+  function getVal(name) {
+    var el = document.querySelector('[name="' + name + '"]');
+    if (!el) return '';
+    if (el.type === 'radio') {
+      var checked = document.querySelector('[name="' + name + '"]:checked');
+      return checked ? checked.value : '';
+    }
+    return el.value || '';
+  }
+
+  function populateReview() {
+    var sections = [
+      {
+        title: 'Petitioner Information',
+        fields: [
+          ['Company Name', getVal('company_name')],
+          ['Company Address', [getVal('company_street'), getVal('company_city'), getVal('company_state'), getVal('company_zip')].filter(Boolean).join(', ')],
+          ['EIN', getVal('ein')],
+          ['NAICS Code', getVal('naics_code')],
+          ['Contact Name', getVal('contact_name')],
+          ['Contact Phone', getVal('contact_phone')],
+          ['Contact Email', getVal('contact_email')]
+        ]
+      },
+      {
+        title: 'Beneficiary Information',
+        fields: [
+          ['Full Name', [getVal('first_name'), getVal('last_name')].filter(Boolean).join(' ')],
+          ['Date of Birth', getVal('date_of_birth')],
+          ['Country of Birth', getVal('country_of_birth')],
+          ['Passport Number', getVal('passport_number')],
+          ['Passport Expiry', getVal('passport_expiry')],
+          ['I-94 Number', getVal('i94_number') || 'N/A'],
+          ['A-Number', getVal('a_number') || 'N/A'],
+          ['SSN', getVal('ssn') || 'N/A'],
+          ['Address', [getVal('ben_street'), getVal('ben_city'), getVal('ben_state'), getVal('ben_zip')].filter(Boolean).join(', ')]
+        ]
+      },
+      {
+        title: 'Job Details',
+        fields: [
+          ['Job Title', getVal('job_title')],
+          ['SOC Code', getVal('soc_code')],
+          ['Annual Salary', getVal('annual_salary') ? '$' + Number(getVal('annual_salary')).toLocaleString() : ''],
+          ['LCA Case Number', getVal('lca_case_number')],
+          ['Worksite Address', getVal('worksite_address')],
+          ['Start Date', getVal('start_date')],
+          ['End Date', getVal('end_date')],
+          ['Employment Type', getVal('employment_type') === 'full_time' ? 'Full-Time' : getVal('employment_type') === 'part_time' ? 'Part-Time' : ''],
+          ['Cap-Exempt', getVal('cap_exempt') === 'yes' ? 'Yes' : getVal('cap_exempt') === 'no' ? 'No' : '']
+        ]
+      },
+      {
+        title: 'Documents Uploaded',
+        fields: [
+          ['Passport Copy', document.getElementById('doc_passport').files.length > 0 ? document.getElementById('doc_passport').files[0].name : 'Not uploaded'],
+          ['I-94 Record', document.getElementById('doc_i94').files.length > 0 ? document.getElementById('doc_i94').files[0].name : 'Not uploaded'],
+          ['Employment Letter', document.getElementById('doc_employment_letter').files.length > 0 ? document.getElementById('doc_employment_letter').files[0].name : 'Not uploaded'],
+          ['Certified LCA', document.getElementById('doc_lca').files.length > 0 ? document.getElementById('doc_lca').files[0].name : 'Not uploaded'],
+          ['Degree / Credentials', document.getElementById('doc_degree').files.length > 0 ? document.getElementById('doc_degree').files[0].name : 'Not uploaded'],
+          ['Resume / CV', document.getElementById('doc_resume').files.length > 0 ? document.getElementById('doc_resume').files[0].name : 'Not uploaded']
+        ]
+      }
+    ];
+
+    var html = '';
+    for (var s = 0; s < sections.length; s++) {
+      html += '<div class="review-section">';
+      html += '<h3>' + sections[s].title + '</h3>';
+      for (var f = 0; f < sections[s].fields.length; f++) {
+        html += '<div class="review-row">';
+        html += '<span class="review-label">' + sections[s].fields[f][0] + '</span>';
+        html += '<span class="review-value">' + (sections[s].fields[f][1] || '<em style="color:#999;">Not provided</em>') + '</span>';
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
+    document.getElementById('review-summary').innerHTML = html;
+  }
+
+  // Enable submit button when certification is checked
+  document.getElementById('certification').addEventListener('change', function() {
+    document.getElementById('submit-btn').disabled = !this.checked;
+  });
+
+  function submitForm() {
+    if (!document.getElementById('certification').checked) return;
+
+    // Format today's date
+    var today = new Date();
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var dateStr = months[today.getMonth()] + ' ' + today.getDate() + ', ' + today.getFullYear();
+    document.getElementById('submit-date').textContent = dateStr;
+
+    // Hide review card and show confirmation
+    document.getElementById('review-card').style.display = 'none';
+    document.getElementById('confirmation-card').style.display = 'block';
+
+    // Update progress to complete
+    for (var i = 1; i <= totalSteps; i++) {
+      document.getElementById('label-' + i).classList.remove('active');
+      document.getElementById('label-' + i).classList.add('done');
+    }
+    document.getElementById('progress-fill').style.width = '100%';
+
+    window.scrollTo(0, 0);
+  }
+</script>
+
+</body>
+</html>

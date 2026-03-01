@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I-485 Application to Register Permanent Residence or Adjust Status</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans Pro', Arial, sans-serif; background: #f1f1f1; color: #212121; }
+
+  /* Demo banner */
+  .demo-banner {
+    background: #d32f2f; color: #fff; text-align: center; padding: 10px;
+    font-weight: 700; font-size: 15px; letter-spacing: 1px; position: sticky; top: 0; z-index: 100;
+  }
+
+  /* Header */
+  .header {
+    background: #003366; color: #fff; padding: 16px 32px; display: flex;
+    align-items: center; gap: 16px; border-bottom: 4px solid #b31942;
+  }
+  .header img { height: 44px; }
+  .header h1 { font-size: 20px; font-weight: 600; }
+  .header small { display: block; font-size: 13px; font-weight: 400; opacity: .85; }
+
+  /* Layout */
+  .container { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+
+  /* Progress bar */
+  .progress-wrap { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px; }
+  .progress-steps { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .progress-steps .step-label {
+    font-size: 12px; text-align: center; flex: 1; cursor: pointer; padding: 4px 2px;
+    color: #555; transition: color .2s;
+  }
+  .progress-steps .step-label.active { color: #003366; font-weight: 700; }
+  .progress-steps .step-label.done { color: #2e7d32; }
+  .progress-bar-bg { height: 8px; background: #ddd; border-radius: 4px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: #003366; border-radius: 4px; transition: width .4s ease; }
+
+  /* Form card */
+  .form-card {
+    background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  .form-card h2 { color: #003366; font-size: 22px; margin-bottom: 4px; }
+  .form-card .subtitle { color: #555; font-size: 14px; margin-bottom: 20px; }
+
+  /* Field grid */
+  .field-row { display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+  .field { flex: 1; min-width: 200px; display: flex; flex-direction: column; }
+  .field label { font-size: 13px; font-weight: 600; color: #333; margin-bottom: 4px; }
+  .field label .req { color: #d32f2f; }
+  .field input, .field select, .field textarea {
+    padding: 9px 12px; border: 1px solid #aaa; border-radius: 4px; font-size: 14px;
+    font-family: inherit; transition: border-color .2s;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: #003366; box-shadow: 0 0 0 2px rgba(0,51,102,.15); }
+
+  /* Section divider */
+  .section-title { font-size: 16px; font-weight: 700; color: #003366; margin: 24px 0 12px; border-bottom: 2px solid #003366; padding-bottom: 4px; }
+
+  /* Radio / checkbox row */
+  .radio-row { display: flex; gap: 20px; align-items: center; margin-bottom: 16px; }
+  .radio-row label { font-weight: 400; font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .radio-row .question { font-size: 14px; font-weight: 600; color: #333; min-width: 300px; }
+
+  /* Upload list */
+  .upload-list { list-style: none; }
+  .upload-list li {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 10px;
+    background: #fafafa;
+  }
+  .upload-list li .doc-name { font-weight: 600; font-size: 14px; }
+  .upload-list li input[type="file"] { font-size: 13px; }
+
+  /* Buttons */
+  .btn-row { display: flex; justify-content: space-between; margin-top: 24px; }
+  .btn {
+    padding: 11px 28px; border: none; border-radius: 4px; font-size: 15px;
+    font-weight: 600; cursor: pointer; transition: background .2s;
+  }
+  .btn-primary { background: #003366; color: #fff; }
+  .btn-primary:hover { background: #00508a; }
+  .btn-secondary { background: #fff; color: #003366; border: 2px solid #003366; }
+  .btn-secondary:hover { background: #e8eef5; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* Review table */
+  .review-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .review-table th { text-align: left; background: #e8eef5; padding: 8px 12px; font-size: 13px; color: #003366; }
+  .review-table td { padding: 8px 12px; border-bottom: 1px solid #eee; font-size: 14px; }
+  .review-section-head { background: #003366; color: #fff; padding: 10px 12px; font-weight: 700; font-size: 14px; }
+
+  /* Certification */
+  .cert-box {
+    border: 2px solid #003366; border-radius: 4px; padding: 16px 20px;
+    margin: 16px 0; background: #f5f8fc;
+  }
+  .cert-box label { font-size: 14px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+
+  /* Confirmation */
+  .confirmation { text-align: center; padding: 40px 20px; }
+  .confirmation .check { font-size: 64px; color: #2e7d32; }
+  .confirmation h2 { color: #2e7d32; margin: 12px 0 8px; }
+  .confirmation .receipt { font-size: 20px; font-weight: 700; color: #003366; margin: 12px 0; }
+
+  /* Footer */
+  .footer { text-align: center; padding: 20px; font-size: 12px; color: #777; border-top: 1px solid #ddd; margin-top: 32px; }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">DEMO — NOT REAL USCIS — FOR TESTING PURPOSES ONLY</div>
+
+<div class="header">
+  <div>
+    <h1>Form I-485: Application to Register Permanent Residence or Adjust Status</h1>
+    <small>U.S. Citizenship and Immigration Services | Department of Homeland Security</small>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-steps" id="progressSteps"></div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+  </div>
+
+  <form id="i485Form" novalidate>
+
+    <!-- STEP 1: Biographical Information -->
+    <div class="form-card step-panel" data-step="1">
+      <h2>Step 1: Biographical Information</h2>
+      <p class="subtitle">Provide your personal information exactly as it appears on your official documents.</p>
+
+      <div class="field-row">
+        <div class="field"><label>First Name <span class="req">*</span></label><input type="text" name="first_name" required></div>
+        <div class="field"><label>Middle Name</label><input type="text" name="middle_name"></div>
+        <div class="field"><label>Last Name <span class="req">*</span></label><input type="text" name="last_name" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Date of Birth <span class="req">*</span></label><input type="date" name="dob" required></div>
+        <div class="field"><label>Country of Birth <span class="req">*</span></label><input type="text" name="country_of_birth" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Social Security Number (SSN)</label><input type="text" name="ssn" placeholder="XXX-XX-XXXX" maxlength="11"></div>
+        <div class="field"><label>Alien Registration Number (A-Number)</label><input type="text" name="a_number" placeholder="A-XXXXXXXXX" maxlength="11"></div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Gender <span class="req">*</span></label>
+          <select name="gender" required>
+            <option value="">-- Select --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Marital Status <span class="req">*</span></label>
+          <select name="marital_status" required>
+            <option value="">-- Select --</option>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+            <option value="Divorced">Divorced</option>
+            <option value="Widowed">Widowed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title">Current Address</div>
+      <div class="field-row">
+        <div class="field" style="flex:2"><label>Street Address <span class="req">*</span></label><input type="text" name="address_street" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>City <span class="req">*</span></label><input type="text" name="address_city" required></div>
+        <div class="field"><label>State <span class="req">*</span></label><input type="text" name="address_state" required maxlength="2" placeholder="e.g. CA"></div>
+        <div class="field"><label>ZIP Code <span class="req">*</span></label><input type="text" name="address_zip" required maxlength="10"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Phone Number <span class="req">*</span></label><input type="tel" name="phone" required placeholder="(XXX) XXX-XXXX"></div>
+        <div class="field"><label>Email Address <span class="req">*</span></label><input type="email" name="email" required></div>
+      </div>
+
+      <div class="btn-row"><span></span><button type="button" class="btn btn-primary" onclick="goToStep(2)">Continue</button></div>
+    </div>
+
+    <!-- STEP 2: Immigration History -->
+    <div class="form-card step-panel" data-step="2" style="display:none">
+      <h2>Step 2: Immigration History</h2>
+      <p class="subtitle">Provide details about your immigration status and history in the United States.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Current Visa Type <span class="req">*</span></label>
+          <select name="visa_type" required>
+            <option value="">-- Select --</option>
+            <option value="H-1B">H-1B</option>
+            <option value="H-4">H-4</option>
+            <option value="F-1">F-1</option>
+            <option value="L-1">L-1</option>
+            <option value="B-1/B-2">B-1/B-2</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Date of Last Entry to U.S. <span class="req">*</span></label><input type="date" name="last_entry_date" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Port of Entry <span class="req">*</span></label><input type="text" name="port_of_entry" required placeholder="e.g. JFK, LAX"></div>
+        <div class="field"><label>I-94 Arrival/Departure Number <span class="req">*</span></label><input type="text" name="i94_number" required maxlength="11"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Current I-94 Expiration Date <span class="req">*</span></label><input type="date" name="i94_expiration" required></div>
+        <div class="field"><label>Underlying Petition Receipt Number (I-797)</label><input type="text" name="i797_receipt" placeholder="e.g. IOE-XXXXXXXXXX"></div>
+      </div>
+
+      <div class="section-title">Status History</div>
+      <div class="radio-row">
+        <span class="question">Have you ever been out of status in the U.S.? <span class="req">*</span></span>
+        <label><input type="radio" name="out_of_status" value="Yes" required> Yes</label>
+        <label><input type="radio" name="out_of_status" value="No"> No</label>
+      </div>
+      <div class="radio-row">
+        <span class="question">Have you ever been deported or removed from the U.S.? <span class="req">*</span></span>
+        <label><input type="radio" name="deported" value="Yes" required> Yes</label>
+        <label><input type="radio" name="deported" value="No"> No</label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(1)">Back</button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(3)">Continue</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Employment History -->
+    <div class="form-card step-panel" data-step="3" style="display:none">
+      <h2>Step 3: Employment History</h2>
+      <p class="subtitle">Provide your current and previous employment information.</p>
+
+      <div class="section-title">Current Employment</div>
+      <div class="field-row">
+        <div class="field"><label>Employer Name <span class="req">*</span></label><input type="text" name="current_employer" required></div>
+        <div class="field"><label>Job Title <span class="req">*</span></label><input type="text" name="current_job_title" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field" style="flex:2"><label>Employer Address <span class="req">*</span></label><input type="text" name="employer_address" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Start Date <span class="req">*</span></label><input type="date" name="current_start_date" required></div>
+        <div class="field"><label>Annual Salary <span class="req">*</span></label><input type="text" name="salary" required placeholder="e.g. $95,000"></div>
+      </div>
+
+      <div class="section-title">Previous Employment</div>
+      <div class="field-row">
+        <div class="field"><label>Employer Name</label><input type="text" name="prev_employer"></div>
+        <div class="field"><label>Job Title</label><input type="text" name="prev_job_title"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Start Date</label><input type="date" name="prev_start_date"></div>
+        <div class="field"><label>End Date</label><input type="date" name="prev_end_date"></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(2)">Back</button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(4)">Continue</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Address History -->
+    <div class="form-card step-panel" data-step="4" style="display:none">
+      <h2>Step 4: Address History</h2>
+      <p class="subtitle">List all addresses where you have lived for the past 5 years, starting with the most recent.</p>
+
+      <div class="section-title">Address 1 (Most Recent)</div>
+      <div class="field-row">
+        <div class="field" style="flex:2"><label>Street Address <span class="req">*</span></label><input type="text" name="addr1_street" required></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>City <span class="req">*</span></label><input type="text" name="addr1_city" required></div>
+        <div class="field"><label>State <span class="req">*</span></label><input type="text" name="addr1_state" required maxlength="2"></div>
+        <div class="field"><label>ZIP Code <span class="req">*</span></label><input type="text" name="addr1_zip" required maxlength="10"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>From Date <span class="req">*</span></label><input type="date" name="addr1_from" required></div>
+        <div class="field"><label>To Date</label><input type="date" name="addr1_to" placeholder="Present"></div>
+      </div>
+
+      <div class="section-title">Address 2</div>
+      <div class="field-row">
+        <div class="field" style="flex:2"><label>Street Address</label><input type="text" name="addr2_street"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>City</label><input type="text" name="addr2_city"></div>
+        <div class="field"><label>State</label><input type="text" name="addr2_state" maxlength="2"></div>
+        <div class="field"><label>ZIP Code</label><input type="text" name="addr2_zip" maxlength="10"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>From Date</label><input type="date" name="addr2_from"></div>
+        <div class="field"><label>To Date</label><input type="date" name="addr2_to"></div>
+      </div>
+
+      <div class="section-title">Address 3</div>
+      <div class="field-row">
+        <div class="field" style="flex:2"><label>Street Address</label><input type="text" name="addr3_street"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>City</label><input type="text" name="addr3_city"></div>
+        <div class="field"><label>State</label><input type="text" name="addr3_state" maxlength="2"></div>
+        <div class="field"><label>ZIP Code</label><input type="text" name="addr3_zip" maxlength="10"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>From Date</label><input type="date" name="addr3_from"></div>
+        <div class="field"><label>To Date</label><input type="date" name="addr3_to"></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(3)">Back</button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(5)">Continue</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Supporting Documents -->
+    <div class="form-card step-panel" data-step="5" style="display:none">
+      <h2>Step 5: Supporting Documents</h2>
+      <p class="subtitle">Upload copies of the required supporting documents. Accepted formats: PDF, JPG, PNG (max 10 MB each).</p>
+
+      <ul class="upload-list">
+        <li><span class="doc-name">Passport Copy <span class="req">*</span></span><input type="file" name="doc_passport" accept=".pdf,.jpg,.png"></li>
+        <li><span class="doc-name">I-94 Record <span class="req">*</span></span><input type="file" name="doc_i94" accept=".pdf,.jpg,.png"></li>
+        <li><span class="doc-name">Birth Certificate <span class="req">*</span></span><input type="file" name="doc_birth_cert" accept=".pdf,.jpg,.png"></li>
+        <li><span class="doc-name">Medical Exam (I-693) <span class="req">*</span></span><input type="file" name="doc_i693" accept=".pdf,.jpg,.png"></li>
+        <li><span class="doc-name">Affidavit of Support (I-864) <span class="req">*</span></span><input type="file" name="doc_i864" accept=".pdf,.jpg,.png"></li>
+        <li><span class="doc-name">Passport Photos (2x2)</span><input type="file" name="doc_photos" accept=".pdf,.jpg,.png"></li>
+        <li><span class="doc-name">Employment Letter</span><input type="file" name="doc_employment_letter" accept=".pdf,.jpg,.png"></li>
+        <li><span class="doc-name">Prior I-797 Notices</span><input type="file" name="doc_i797" accept=".pdf,.jpg,.png"></li>
+        <li><span class="doc-name">Tax Returns</span><input type="file" name="doc_tax_returns" accept=".pdf,.jpg,.png"></li>
+      </ul>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(4)">Back</button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(6)">Continue to Review</button>
+      </div>
+    </div>
+
+    <!-- STEP 6: Review & Submit -->
+    <div class="form-card step-panel" data-step="6" style="display:none">
+      <h2>Step 6: Review &amp; Submit</h2>
+      <p class="subtitle">Please review all information carefully before submitting your application.</p>
+
+      <div id="reviewContent"></div>
+
+      <div class="cert-box">
+        <label>
+          <input type="checkbox" id="certCheckbox">
+          <span>I certify, under penalty of perjury under the laws of the United States of America, that the information provided with this application is all true and correct. I understand that this is a <strong>DEMO application</strong> and will not be submitted to USCIS.</span>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(5)">Back</button>
+        <button type="button" class="btn btn-primary" id="submitBtn" disabled onclick="submitForm()">Submit Application</button>
+      </div>
+    </div>
+
+  </form>
+
+  <!-- Confirmation -->
+  <div class="form-card" id="confirmationPanel" style="display:none">
+    <div class="confirmation">
+      <div class="check">&#10003;</div>
+      <h2>Application Submitted Successfully</h2>
+      <p>Your Form I-485, Application to Register Permanent Residence or Adjust Status, has been received.</p>
+      <p class="receipt">Receipt Number: IOE-0912345681</p>
+      <p style="margin-top:12px;color:#555;font-size:14px;">Please save this receipt number for your records. You will receive a confirmation notice by mail within 2-3 weeks.</p>
+      <p style="margin-top:24px;font-size:13px;color:#999;">This is a DEMO submission. No actual application has been filed with USCIS.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  DEMO SYSTEM — NOT REAL USCIS &mdash; For testing and demonstration purposes only.<br>
+  This form does not submit any data to U.S. Citizenship and Immigration Services.
+</div>
+
+<script>
+  const STEPS = [
+    'Biographical Info',
+    'Immigration History',
+    'Employment History',
+    'Address History',
+    'Documents',
+    'Review & Submit'
+  ];
+  const TOTAL_STEPS = STEPS.length;
+  let currentStep = 1;
+
+  // Build progress labels
+  (function initProgress() {
+    const container = document.getElementById('progressSteps');
+    STEPS.forEach(function(label, i) {
+      const span = document.createElement('span');
+      span.className = 'step-label' + (i === 0 ? ' active' : '');
+      span.textContent = (i + 1) + '. ' + label;
+      span.setAttribute('data-idx', i + 1);
+      span.onclick = function() {
+        var idx = parseInt(this.getAttribute('data-idx'));
+        if (idx <= currentStep) goToStep(idx);
+      };
+      container.appendChild(span);
+    });
+    updateProgress();
+  })();
+
+  function updateProgress() {
+    document.getElementById('progressFill').style.width = ((currentStep / TOTAL_STEPS) * 100) + '%';
+    var labels = document.querySelectorAll('.progress-steps .step-label');
+    labels.forEach(function(el) {
+      var idx = parseInt(el.getAttribute('data-idx'));
+      el.classList.remove('active', 'done');
+      if (idx === currentStep) el.classList.add('active');
+      else if (idx < currentStep) el.classList.add('done');
+    });
+  }
+
+  function goToStep(step) {
+    // Hide all
+    document.querySelectorAll('.step-panel').forEach(function(p) { p.style.display = 'none'; });
+    // Show target
+    var panel = document.querySelector('.step-panel[data-step="' + step + '"]');
+    if (panel) panel.style.display = 'block';
+    currentStep = step;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Build review on step 6
+    if (step === 6) buildReview();
+  }
+
+  // Review builder
+  function buildReview() {
+    var form = document.getElementById('i485Form');
+    var sections = [
+      {
+        title: 'Biographical Information',
+        fields: [
+          ['First Name', 'first_name'], ['Middle Name', 'middle_name'], ['Last Name', 'last_name'],
+          ['Date of Birth', 'dob'], ['Country of Birth', 'country_of_birth'],
+          ['SSN', 'ssn'], ['A-Number', 'a_number'],
+          ['Gender', 'gender'], ['Marital Status', 'marital_status'],
+          ['Street Address', 'address_street'], ['City', 'address_city'],
+          ['State', 'address_state'], ['ZIP', 'address_zip'],
+          ['Phone', 'phone'], ['Email', 'email']
+        ]
+      },
+      {
+        title: 'Immigration History',
+        fields: [
+          ['Visa Type', 'visa_type'], ['Last Entry Date', 'last_entry_date'],
+          ['Port of Entry', 'port_of_entry'], ['I-94 Number', 'i94_number'],
+          ['I-94 Expiration', 'i94_expiration'], ['I-797 Receipt', 'i797_receipt'],
+          ['Out of Status?', 'out_of_status'], ['Deported?', 'deported']
+        ]
+      },
+      {
+        title: 'Employment History',
+        fields: [
+          ['Current Employer', 'current_employer'], ['Job Title', 'current_job_title'],
+          ['Employer Address', 'employer_address'], ['Start Date', 'current_start_date'],
+          ['Salary', 'salary'],
+          ['Previous Employer', 'prev_employer'], ['Previous Title', 'prev_job_title'],
+          ['Previous Start', 'prev_start_date'], ['Previous End', 'prev_end_date']
+        ]
+      },
+      {
+        title: 'Address History',
+        fields: [
+          ['Address 1 Street', 'addr1_street'], ['City', 'addr1_city'], ['State', 'addr1_state'], ['ZIP', 'addr1_zip'],
+          ['From', 'addr1_from'], ['To', 'addr1_to'],
+          ['Address 2 Street', 'addr2_street'], ['City', 'addr2_city'], ['State', 'addr2_state'], ['ZIP', 'addr2_zip'],
+          ['From', 'addr2_from'], ['To', 'addr2_to'],
+          ['Address 3 Street', 'addr3_street'], ['City', 'addr3_city'], ['State', 'addr3_state'], ['ZIP', 'addr3_zip'],
+          ['From', 'addr3_from'], ['To', 'addr3_to']
+        ]
+      }
+    ];
+
+    var html = '<table class="review-table">';
+    sections.forEach(function(sec) {
+      html += '<tr><td colspan="2" class="review-section-head">' + sec.title + '</td></tr>';
+      html += '<tr><th>Field</th><th>Value</th></tr>';
+      sec.fields.forEach(function(f) {
+        var val = '';
+        var el = form.elements[f[1]];
+        if (el) {
+          if (el.length && el[0].type === 'radio') {
+            for (var r = 0; r < el.length; r++) { if (el[r].checked) val = el[r].value; }
+          } else {
+            val = el.value || '';
+          }
+        }
+        html += '<tr><td>' + f[0] + '</td><td>' + (val || '<em style="color:#999">Not provided</em>') + '</td></tr>';
+      });
+    });
+
+    // Documents section
+    var docs = [
+      ['Passport Copy', 'doc_passport'], ['I-94 Record', 'doc_i94'],
+      ['Birth Certificate', 'doc_birth_cert'], ['Medical Exam (I-693)', 'doc_i693'],
+      ['Affidavit of Support (I-864)', 'doc_i864'], ['Passport Photos', 'doc_photos'],
+      ['Employment Letter', 'doc_employment_letter'], ['Prior I-797 Notices', 'doc_i797'],
+      ['Tax Returns', 'doc_tax_returns']
+    ];
+    html += '<tr><td colspan="2" class="review-section-head">Supporting Documents</td></tr>';
+    html += '<tr><th>Document</th><th>Status</th></tr>';
+    docs.forEach(function(d) {
+      var fileInput = form.elements[d[1]];
+      var uploaded = fileInput && fileInput.files && fileInput.files.length > 0;
+      html += '<tr><td>' + d[0] + '</td><td>' + (uploaded ? '<span style="color:#2e7d32;font-weight:600">Uploaded</span>' : '<span style="color:#999">Not uploaded</span>') + '</td></tr>';
+    });
+
+    html += '</table>';
+    document.getElementById('reviewContent').innerHTML = html;
+  }
+
+  // Certification checkbox
+  document.getElementById('certCheckbox').addEventListener('change', function() {
+    document.getElementById('submitBtn').disabled = !this.checked;
+  });
+
+  // Submit
+  function submitForm() {
+    document.getElementById('i485Form').style.display = 'none';
+    document.querySelector('.progress-wrap').style.display = 'none';
+    document.getElementById('confirmationPanel').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
